@@ -70,3 +70,20 @@ npm run test:startup
 | **Employer (NileStack)** | `dina.mansour@nilestack.example.com` |
 | **Recruiter (NileStack)** | `bassem.lotfy@nilestack.example.com` |
 | **Admin** | `karim.elsayed@jobportal.example.com` |
+
+## Daily Job-Match Emails (automation)
+
+Every day at 8:00 AM (Cairo time) each active job seeker gets an email with their top job matches.
+
+**Setup**
+1. Copy `backend/backend/.env.example` to `.env` and fill in the `SMTP_*` values
+   (for Gmail use an App Password, not your normal password).
+2. Seed users have fake `@example.com` emails, so set `FALLBACK_RECIPIENT` to your own email to receive test emails.
+
+**Commands** (run from `backend/backend`)
+```
+npm run daily-emails:dry        # preview only, sends nothing
+npm run daily-emails            # send once now
+npm run daily-emails:schedule   # keep running and send every day at 8:00
+```
+On Windows you can also schedule `run-daily-emails.bat` with Task Scheduler.
