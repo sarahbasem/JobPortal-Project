@@ -1,0 +1,267 @@
+/* ==========================================================================
+   JobPortal Design System — Design Tokens (Dark-first + Light counterpart)
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #07090F;
+  --surface: #0D1117;
+  --surface-elevated: #131A24;
+  --surface-hover: #182130;
+  --surface-glass: rgba(13, 17, 23, 0.78);
+  --surface-glass-strong: rgba(13, 17, 23, 0.92);
+  --surface-input: #0A0E16;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-accent: rgba(99, 102, 241, 0.48);
+
+  /* Text */
+  --text: #E8ECF4;
+  --text-muted: #8B94A8;
+  --text-subtle: #647087;
+  --text-inverse: #FFFFFF;
+
+  /* Brand & Accents */
+  --primary: #6366F1;
+  --primary-hover: #7C7FF5;
+  --primary-soft: rgba(99, 102, 241, 0.14);
+  --primary-border: rgba(99, 102, 241, 0.32);
+  --cyan: #22D3EE;
+  --accent-gradient: linear-gradient(135deg, #6366F1 0%, #22D3EE 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #7477F7 0%, #38DDF5 100%);
+
+  /* Semantic */
+  --success: #34D399;
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --success-border: rgba(52, 211, 153, 0.28);
+  --warning: #FBBF24;
+  --warning-bg: rgba(251, 191, 36, 0.12);
+  --warning-border: rgba(251, 191, 36, 0.28);
+  --danger: #F87171;
+  --danger-bg: rgba(248, 113, 113, 0.12);
+  --danger-border: rgba(248, 113, 113, 0.30);
+
+  /* Ambient Glows */
+  --glow-indigo: rgba(99, 102, 241, 0.11);
+  --glow-cyan: rgba(34, 211, 238, 0.08);
+  --dot-pattern: rgba(255, 255, 255, 0.055);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.52);
+  --shadow-glow: 0 0 0 1px rgba(99, 102, 241, 0.28), 0 10px 30px -6px rgba(99, 102, 241, 0.32);
+  --focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.35);
+
+  /* Status Badges (8 application + 4 publication — distinct & WCAG AA) */
+  --st-submitted-bg: rgba(148, 163, 184, 0.14);
+  --st-submitted-fg: #CBD5E1;
+  --st-submitted-bd: rgba(148, 163, 184, 0.30);
+  --st-submitted-dot: #94A3B8;
+
+  --st-review-bg: rgba(251, 191, 36, 0.13);
+  --st-review-fg: #FDE68A;
+  --st-review-bd: rgba(251, 191, 36, 0.30);
+  --st-review-dot: #FBBF24;
+
+  --st-shortlisted-bg: rgba(56, 189, 248, 0.14);
+  --st-shortlisted-fg: #BAE6FD;
+  --st-shortlisted-bd: rgba(56, 189, 248, 0.30);
+  --st-shortlisted-dot: #38BDF8;
+
+  --st-interview-bg: rgba(167, 139, 250, 0.14);
+  --st-interview-fg: #DDD6FE;
+  --st-interview-bd: rgba(167, 139, 250, 0.32);
+  --st-interview-dot: #A78BFA;
+
+  --st-offered-bg: rgba(45, 212, 191, 0.14);
+  --st-offered-fg: #99F6E4;
+  --st-offered-bd: rgba(45, 212, 191, 0.30);
+  --st-offered-dot: #2DD4BF;
+
+  --st-hired-bg: rgba(52, 211, 153, 0.15);
+  --st-hired-fg: #A7F3D0;
+  --st-hired-bd: rgba(52, 211, 153, 0.34);
+  --st-hired-dot: #34D399;
+
+  --st-rejected-bg: rgba(248, 113, 113, 0.14);
+  --st-rejected-fg: #FECACA;
+  --st-rejected-bd: rgba(248, 113, 113, 0.30);
+  --st-rejected-dot: #F87171;
+
+  --st-withdrawn-bg: rgba(100, 116, 139, 0.16);
+  --st-withdrawn-fg: #94A3B8;
+  --st-withdrawn-bd: rgba(100, 116, 139, 0.30);
+  --st-withdrawn-dot: #64748B;
+
+  --pub-published-bg: rgba(52, 211, 153, 0.14);
+  --pub-published-fg: #A7F3D0;
+  --pub-published-bd: rgba(52, 211, 153, 0.30);
+  --pub-published-dot: #34D399;
+
+  --pub-draft-bg: rgba(251, 191, 36, 0.13);
+  --pub-draft-fg: #FDE68A;
+  --pub-draft-bd: rgba(251, 191, 36, 0.28);
+  --pub-draft-dot: #FBBF24;
+
+  --pub-closed-bg: rgba(244, 114, 182, 0.13);
+  --pub-closed-fg: #FBCFE8;
+  --pub-closed-bd: rgba(244, 114, 182, 0.28);
+  --pub-closed-dot: #F472B6;
+
+  --pub-archived-bg: rgba(100, 116, 139, 0.16);
+  --pub-archived-fg: #94A3B8;
+  --pub-archived-bd: rgba(100, 116, 139, 0.28);
+  --pub-archived-dot: #64748B;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.84rem;
+  --text-base: 0.95rem;
+  --text-lg: 1.08rem;
+  --text-xl: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 2.5vw, 1.85rem);
+  --text-hero: clamp(2.35rem, 5vw, 3.85rem);
+
+  /* Spacing scale (4px base) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+
+  /* Radius scale */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 9999px;
+
+  /* Layout */
+  --container: 1200px;
+  --nav-h: 64px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #F6F8FC;
+  --surface: #FFFFFF;
+  --surface-elevated: #F1F5F9;
+  --surface-hover: #EBF0F7;
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --surface-glass-strong: rgba(255, 255, 255, 0.96);
+  --surface-input: #FFFFFF;
+
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-accent: rgba(79, 70, 229, 0.45);
+
+  --text: #0F172A;
+  --text-muted: #475569;
+  --text-subtle: #64748B;
+  --text-inverse: #FFFFFF;
+
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --primary-soft: rgba(79, 70, 229, 0.09);
+  --primary-border: rgba(79, 70, 229, 0.26);
+  --cyan: #0891B2;
+  --accent-gradient: linear-gradient(135deg, #4F46E5 0%, #0891B2 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #4338CA 0%, #0E7490 100%);
+
+  --success: #059669;
+  --success-bg: rgba(5, 150, 105, 0.10);
+  --success-border: rgba(5, 150, 105, 0.28);
+  --warning: #B45309;
+  --warning-bg: rgba(217, 119, 6, 0.10);
+  --warning-border: rgba(217, 119, 6, 0.28);
+  --danger: #DC2626;
+  --danger-bg: rgba(220, 38, 38, 0.09);
+  --danger-border: rgba(220, 38, 38, 0.26);
+
+  --glow-indigo: rgba(79, 70, 229, 0.08);
+  --glow-cyan: rgba(8, 145, 178, 0.06);
+  --dot-pattern: rgba(15, 23, 42, 0.06);
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.12);
+  --shadow-glow: 0 0 0 1px rgba(79, 70, 229, 0.22), 0 10px 28px -6px rgba(79, 70, 229, 0.22);
+  --focus-ring: 0 0 0 3px rgba(79, 70, 229, 0.22);
+
+  --st-submitted-bg: rgba(100, 116, 139, 0.11);
+  --st-submitted-fg: #334155;
+  --st-submitted-bd: rgba(100, 116, 139, 0.26);
+  --st-submitted-dot: #64748B;
+
+  --st-review-bg: rgba(217, 119, 6, 0.11);
+  --st-review-fg: #92400E;
+  --st-review-bd: rgba(217, 119, 6, 0.28);
+  --st-review-dot: #D97706;
+
+  --st-shortlisted-bg: rgba(2, 132, 199, 0.11);
+  --st-shortlisted-fg: #075985;
+  --st-shortlisted-bd: rgba(2, 132, 199, 0.26);
+  --st-shortlisted-dot: #0284C7;
+
+  --st-interview-bg: rgba(124, 58, 237, 0.11);
+  --st-interview-fg: #5B21B6;
+  --st-interview-bd: rgba(124, 58, 237, 0.26);
+  --st-interview-dot: #7C3AED;
+
+  --st-offered-bg: rgba(13, 148, 136, 0.11);
+  --st-offered-fg: #115E59;
+  --st-offered-bd: rgba(13, 148, 136, 0.28);
+  --st-offered-dot: #0D9488;
+
+  --st-hired-bg: rgba(5, 150, 105, 0.12);
+  --st-hired-fg: #065F46;
+  --st-hired-bd: rgba(5, 150, 105, 0.30);
+  --st-hired-dot: #059669;
+
+  --st-rejected-bg: rgba(220, 38, 38, 0.10);
+  --st-rejected-fg: #991B1B;
+  --st-rejected-bd: rgba(220, 38, 38, 0.26);
+  --st-rejected-dot: #DC2626;
+
+  --st-withdrawn-bg: rgba(100, 116, 139, 0.12);
+  --st-withdrawn-fg: #475569;
+  --st-withdrawn-bd: rgba(100, 116, 139, 0.25);
+  --st-withdrawn-dot: #64748B;
+
+  --pub-published-bg: rgba(5, 150, 105, 0.11);
+  --pub-published-fg: #065F46;
+  --pub-published-bd: rgba(5, 150, 105, 0.28);
+  --pub-published-dot: #059669;
+
+  --pub-draft-bg: rgba(217, 119, 6, 0.11);
+  --pub-draft-fg: #92400E;
+  --pub-draft-bd: rgba(217, 119, 6, 0.28);
+  --pub-draft-dot: #D97706;
+
+  --pub-closed-bg: rgba(219, 39, 119, 0.10);
+  --pub-closed-fg: #9D174D;
+  --pub-closed-bd: rgba(219, 39, 119, 0.26);
+  --pub-closed-dot: #DB2777;
+
+  --pub-archived-bg: rgba(100, 116, 139, 0.12);
+  --pub-archived-fg: #475569;
+  --pub-archived-bd: rgba(100, 116, 139, 0.25);
+  --pub-archived-dot: #64748B;
+}

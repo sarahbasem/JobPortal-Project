@@ -1,0 +1,36 @@
+require('dotenv').config();
+const assert = require('node:assert/strict');
+const app = require('../src/app');
+const { pool } = require('../src/db');
+(async () => {
+  const server = app.listen(0); const base = `http://localhost:${server.address().port}`;
+  const call = async (m, p, token, body) => { const r = await fetch(base + p, { method: m, headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: body ? JSON.stringify(body) : undefined }); let d = null; try { d = await r.json(); } catch {} return { s: r.status, d }; };
+  const ok = (n, c, x = '') => { assert.ok(c, 'FAILED ' + n + ' ' + x); console.log('  ok ', n); };
+  const t = (await call('POST', '/api/auth/login', null, { email: 'aya.mahmoud@mail.example.com', password: 'Password123!' })).d.token;
+  let r = await call('GET', '/api/profile', t); ok('get profile', r.s === 200 && Array.isArray(r.d.resumes));
+  const nRes = r.d.resumes.length;
+  r = await call('POST', '/api/profile/certifications', t, { certification_name: 'Test Cert', issuing_organization: 'Org', issue_date: '2024-01-01' }); ok('add certification', r.s === 201, JSON.stringify(r.d));
+  const cid = r.d.certification_id;
+  r = await call('POST', '/api/profile/certifications', t, { certification_name: 'Bad', issuing_organization: 'Org', issue_date: '2024-01-01', expiry_date: '2023-01-01' }); ok('cert expiry before issue -> 400', r.s === 400, r.s);
+  r = await call('DELETE', '/api/profile/certifications/' + cid, t); ok('delete certification', r.s === 200);
+  r = await call('PUT', '/api/profile/languages/1', t, { proficiency_level: 'BASIC', is_native: true }); ok('native non-fluent -> 400', r.s === 400, r.s + JSON.stringify(r.d));
+  r = await call('PUT', '/api/profile/languages/1', t, { proficiency_level: 'FLUENT', is_native: true }); ok('add language', r.s === 200, JSON.stringify(r.d));
+  r = await call('DELETE', '/api/profile/languages/1', t); ok('remove language', r.s === 200);
+  r = await call('PUT', '/api/profile/preferences', t, { work_mode: 'REMOTE', preferred_min_salary: 5000, preferred_max_salary: 9000, currency_id: 1, willing_to_relocate: true }); ok('save preferences', r.s === 200, JSON.stringify(r.d));
+  r = await call('PUT', '/api/profile/preferences', t, { work_mode: 'HYBRID', preferred_min_salary: 5000, currency_id: '' }); ok('salary without currency -> 400', r.s === 400, r.s);
+  r = await call('PUT', '/api/profile/preferences', t, { work_mode: 'HYBRID', willing_to_relocate: false }); ok('preferences upsert again', r.s === 200);
+  r = await call('POST', '/api/profile/resumes', t, { file_name: 'a.pdf', file_url: 'https://x.example/a.pdf', file_type: 'PDF', is_default: true }); ok('add default resume', r.s === 201);
+  const r1 = r.d.resume_id;
+  r = await call('POST', '/api/profile/resumes', t, { file_name: 'b.pdf', file_url: 'https://x.example/b.pdf', file_type: 'PDF' }); const r2 = r.d.resume_id;
+  r = await call('PATCH', `/api/profile/resumes/${r2}/default`, t); ok('make default', r.s === 200, JSON.stringify(r.d));
+  r = await call('GET', '/api/profile', t); ok('only one default', r.d.resumes.filter((x) => x.is_default).length === 1 && r.d.resumes.find((x) => x.resume_id === r2).is_default === 1);
+  r = await call('PATCH', `/api/profile/resumes/999999/default`, t); ok('default of foreign resume -> 404', r.s === 404);
+  r = await call('DELETE', `/api/profile/resumes/${r1}`, t); ok('delete resume', r.s === 200);
+  r = await call('DELETE', `/api/profile/resumes/${r2}`, t); ok('delete resume 2', r.s === 200);
+  // resume used by an application cannot be deleted
+  const [[used]] = await pool.query('SELECT a.resume_id, js.user_id FROM Applications a JOIN Job_Seekers js ON js.seeker_id=a.seeker_id WHERE a.resume_id IS NOT NULL LIMIT 1');
+  const [[u]] = await pool.query('SELECT email FROM Users WHERE user_id=?', [used.user_id]);
+  const t2 = (await call('POST', '/api/auth/login', null, { email: u.email, password: 'Password123!' })).d.token;
+  r = await call('DELETE', `/api/profile/resumes/${used.resume_id}`, t2); ok('used resume -> 409', r.s === 409, r.s);
+  console.log('ALL PASSED'); server.close(); await pool.end();
+})().catch((e) => { console.error(e.message); process.exit(1); });
